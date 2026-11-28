@@ -36,13 +36,14 @@ RUN apt-get update \
 # usque：MASQUE 引擎，warp_transport=masque + WARP_NATIVE=quic 时每个实例用。
 # 版本与宿主机生产一致。
 ARG USQUE_TAG=v4.2.1
+ARG TARGETARCH
 RUN set -eux; \
     curl -fsSL -o /tmp/usque.zip \
-      "https://github.com/Diniboy1123/usque/releases/download/${USQUE_TAG}/usque_${USQUE_TAG#v}_linux_amd64.zip"; \
+      "https://github.com/Diniboy1123/usque/releases/download/${USQUE_TAG}/usque_${USQUE_TAG#v}_linux_${TARGETARCH}.zip"; \
     mkdir -p /tmp/usque && unzip -o /tmp/usque.zip -d /tmp/usque; \
     install -m 0755 /tmp/usque/usque /usr/local/bin/usque; \
     rm -rf /tmp/usque.zip /tmp/usque; \
-    usque version | head -2
+    usque version
 
 WORKDIR /app
 COPY --from=builder /src/target/release/warpgate /usr/local/bin/warpgate
