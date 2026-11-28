@@ -117,7 +117,7 @@
 
 ## 快速部署（Docker）
 
-镜像由 GitHub Actions 在 push 到 `main`/`master` 时自动构建推送，本地无需构建。
+GitHub Actions 将 AMD64 和 ARM64 镜像发布到 `ghcr.io/<owner>/<repo>`，地址取自运行工作流的仓库，并转换为小写。使用 fork 的镜像时，可在 Compose 的 `.env` 中设置 `WARPGATE_IMAGE=ghcr.io/<owner>/<repo>:latest`。
 
 ```bash
 # 拉取并启动
@@ -142,7 +142,7 @@ docker run -d --name warpgate \
   -e WARP_NATIVE=quic \
   -v /root/warpgate-rs/instances:/root/warpgate-rs/instances \
   -v /root/warpgate-rs/rust-config.json:/app/config.json \
-  zhoushu1/warp-pool:latest
+  ghcr.io/manyou116/warpgate:latest
 ```
 
 ### 镜像标签

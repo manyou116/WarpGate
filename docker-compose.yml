@@ -2,8 +2,8 @@ services:
   warpgate:
     # 镜像由 GitHub Actions 在 push 到 main/master 时构建推送。
     # 升级：docker compose pull && docker compose up -d
-    # 固定版本可把 latest 换成具体版本号，例如 zhoushu1/warp-pool:0.11.0
-    image: zhoushu1/warp-pool:latest
+    # 通过 WARPGATE_IMAGE 指定版本或 fork 对应的 GHCR 镜像。
+    image: ${WARPGATE_IMAGE:-ghcr.io/manyou116/warpgate:latest}
     container_name: warpgate
     # host 网络：实例 SOCKS5 端口段（10010 起）+ 管理台 4433 直接暴露。
     # MASQUE 走 TCP 443 出站，不需要额外 UDP 映射；host 模式避免
